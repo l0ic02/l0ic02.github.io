@@ -4,7 +4,8 @@ Sources : une ou plusieurs adresses iCal (variables d'environnement
 ICS_URL = iCloud, GOOGLE_ICS_URL = agenda « RDV Coach », optionnelle).
 
 CONFIDENTIALITÉ : busy.json est public. On n'y écrit QUE des paires
-[début, fin] en UTC. Aucun titre, nom, lieu ni description n'est lu.
+[début, fin] en UTC. Aucun titre, nom, lieu ni description n'est écrit
+(le titre sert seulement à repérer « pas dispo »).
 Les plages qui se chevauchent ou se touchent sont fusionnées.
 """
 import os, sys, json, hmac, hashlib, datetime as dt, urllib.request
@@ -40,7 +41,9 @@ def ranges(raw, start, end, skip=None, rdv_min=None):
     cal = icalendar.Calendar.from_ical(raw)
     recurrents = {str(c.get('UID', '')) for c in cal.walk('VEVENT') if c.get('RRULE') or c.get('RECURRENCE-ID')}
     for ev in recurring_ical_events.of(cal).between(start, end):
-        if str(ev.get('TRANSP', '')).upper() == 'TRANSPARENT':
+        # Titre lu seulement pour repérer « pas dispo » (même marqué « Disponible ») : jamais écrit.
+        indispo = 'dispo' in str(ev.get('SUMMARY', '')).lower()
+        if str(ev.get('TRANSP', '')).upper() == 'TRANSPARENT' and not indispo:
             continue
         if str(ev.get('STATUS', '')).upper() == 'CANCELLED':
             continue
