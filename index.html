@@ -789,8 +789,9 @@ if(n)window.goatcounter.count({path:p+n,title:p+n,event:true})},true);
   </div>
 </div>
 <script>(function(){var b=document.getElementById('bilanBtn'),m=document.getElementById('bo');if(!b||!m)return;var last;function op(){last=document.activeElement;m.hidden=false;requestAnimationFrame(function(){m.classList.add('on')});m.querySelector('.bo-x').focus();document.documentElement.style.overflow='hidden'}function cl(){m.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last&&last.focus)last.focus({preventScroll:true})}b.addEventListener('click',op);m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.bo-x'))cl()});m.querySelector('.bo-go').addEventListener('click',function(){cl();last=null});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)cl()})})();</script>
+<style>.gal .track{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.gal .tr-in{animation:none!important;transform:none!important}</style>
 <script>(function(){var tr=document.querySelector('.gal .track'),inn=document.getElementById('trin');if(!tr||!inn)return;
-var SPEED_S=16,last=0,pos=0,set=-1,prev=0,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SPEED_S=120,last=0,pos=0,set=-1,prev=0,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function half(){return inn.scrollWidth/2}
 function wrap(){var h=half();if(h<10)return;if(tr.scrollLeft>=h){tr.scrollLeft-=h}else if(tr.scrollLeft<=0){tr.scrollLeft+=h}pos=tr.scrollLeft}
 function user(){last=Date.now()}
@@ -802,6 +803,6 @@ addEventListener('pointerup',function(){if(dn){dn=null;tr.classList.remove('drag
 tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
 tr.addEventListener('dragstart',function(e){e.preventDefault()});
 requestAnimationFrame(function(){tr.scrollLeft=1;pos=1});
-function step(t){var dt=prev?Math.min(t-prev,50):0;prev=t;if(!red&&!document.hidden&&Date.now()-last>2500){var h=half();if(h>10){pos+=h*dt/(SPEED_S*1000);if(pos>=h)pos-=h;tr.scrollLeft=pos;set=tr.scrollLeft}}else pos=tr.scrollLeft;requestAnimationFrame(step)}
+function step(t){var dt=prev?Math.min(t-prev,50):0;prev=t;if(!document.hidden&&Date.now()-last>2500){var h=half();if(h>10){pos+=h*dt/(SPEED_S*1000);if(pos>=h)pos-=h;tr.scrollLeft=pos;set=tr.scrollLeft}}else pos=tr.scrollLeft;requestAnimationFrame(step)}
 requestAnimationFrame(step)})();</script>
 </body></html>
