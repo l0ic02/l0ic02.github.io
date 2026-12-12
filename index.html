@@ -735,7 +735,7 @@ function avail(d,all){if(d<t0||OFF.indexOf(d.getFullYear()+'-'+('0'+(d.getMonth(
  gp.innerHTML='<div class="gp-box"><button type="button" class="gp-x" aria-label="Fermer">✕</button><div class="eyebrow">Bilan offert</div><h3>Ton <span class="or">objectif</span> ?</h3><div class="gp-chips">'+goals.map(function(g,i){return '<button type="button" aria-pressed="false"'+(i===goals.length-1?' style="grid-column:1/-1"':'')+'>'+g+'</button>'}).join('')+'</div><div class="gp-q" id="gpQ" hidden></div><div class="gp-msg" id="gpMsg"></div><a class="cta" id="gpGo" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>';
  document.body.appendChild(gp);
  var sel='',chips=gp.querySelectorAll('.gp-chips button'),mEl=gp.querySelector('#gpMsg'),go=gp.querySelector('#gpGo');
- var FU={"Bilan corporel":["Quand voudrais-tu le faire ?",["Cette semaine","Ce mois-ci","Je ne sais pas encore"]],"Prendre du muscle":["Tu t'entraînes déjà ?",["Pas encore","1 à 2 fois par semaine","3 fois ou plus"]],"Me remettre en forme":["Ton niveau aujourd'hui ?",["Je ne bouge presque plus","Je bouge un peu","Je reprends après une pause"]]};
+ var FU={}; /* 12/12 : plus de questions de suivi, juste l'objectif puis l'envoi */
  var det='',qEl=gp.querySelector('#gpQ');
  function msg(){var B="Bonjour Loïc, ";
   if(sel==='Bilan corporel')return B+"j'aimerais faire mon bilan corporel offert"+(det&&det!=="Je ne sais pas encore"?" ("+det.toLowerCase()+")":"")+".";
