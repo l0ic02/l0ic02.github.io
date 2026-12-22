@@ -868,6 +868,15 @@ a.pan:active{transform:scale(.97)!important}
 @keyframes tapPop{0%{transform:scale(.94)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
 .tap{animation:tapPop .34s cubic-bezier(.2,.8,.2,1)!important}
 .gp-q .ql{color:var(--mu)!important}
+/* boutons plus vivants et plus ronds */
+.rdvbtn,.cta,#gpGo,.bo-go{border-radius:14px!important;position:relative!important;overflow:hidden!important;isolation:isolate;background-size:160% 160%!important;animation:ogShift 6s ease-in-out infinite!important;box-shadow:0 8px 22px -12px rgba(255,90,31,.75)!important}
+.rdvbtn::after,.cta::after,#gpGo::after,.bo-go::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,62%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+@keyframes ogShift{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.rdvbtn:hover,.cta:hover,#gpGo:hover,.bo-go:hover{box-shadow:0 14px 30px -12px rgba(255,90,31,.9)!important}
+.cta.off{animation:none!important;box-shadow:none!important}.cta.off::after{display:none!important}
+.gp-chips button,.gp-q button,.slots button,.cal-grid button,.acal,.rdv-sum,.cal,.rdv-side,a.pan,.who .portrait,.who .portrait img,.gp-box,.bo-card{border-radius:12px!important}
+.tap.rdvbtn,.tap.cta,.tap#gpGo,.tap.bo-go{animation:tapPop .34s cubic-bezier(.2,.8,.2,1),ogShift 6s ease-in-out infinite!important}
 </style>
 <script>/* rebond au toucher (mobile et ordinateur) */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button,.cal-nav,.acal,.navr a,.offer,footer#contact a,.gp-x,.bo-x';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')},{passive:true});document.addEventListener('animationend',function(e){if(e.animationName==='tapPop')e.target.classList.remove('tap')})})();</script>
 </body></html>
