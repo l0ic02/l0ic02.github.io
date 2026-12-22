@@ -456,11 +456,13 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
 
 <div class="wrap">
   <header class="hero">
+    <div class="glow" aria-hidden="true"></div>
     <div class="eyebrow">Coach bien-être</div>
     <h1 id="h1"><span class="fit">La discipline bat la motivation</span></h1>
-    <p class="lead">Un cadre simple, tenu chaque jour. On commence par ton bilan.</p>
+    <p class="lead">J'accompagne celles et ceux qui veulent se remettre en forme, perdre du poids ou progresser, avec un principe simple : <b>un petit geste, tenu chaque jour</b>.</p>
     <div class="offer-row" id="offerRow"><a class="rdvbtn" href="#rdv">Réserver mon bilan offert</a></div>
     <small class="reas">45 min · valeur 60 € · offert, sans engagement · <button type="button" class="offer" id="bilanBtn" aria-haspopup="dialog">Ce que contient le bilan</button></small>
+    <a class="probar" href="pro.html"><span><small>Opportunité pro</small><b class="pb1">Un complément de revenu, à temps choisi</b></span><i>→</i></a>
   </header>
 
   
@@ -494,10 +496,25 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
     </div></div>
   </section>
 
+  <section class="day" aria-label="Ma journée type">
+    <div class="eyebrow" data-n="02">Ma journée type</div>
+    <h2>Un cadre simple, tenu chaque jour</h2>
+    <ol class="dl">
+      <li><time>07:00</time><div><b>Petit-déjeuner : shake + un fruit</b><span>2 cuillères, 250 ml de lait ou de boisson végétale.</span></div></li>
+      <li><time>10:00</time><div><b>Thé</b><span>Une pause chaude dans la matinée.</span></div></li>
+      <li><time>12:00</time><div><b>Un vrai repas, équilibré</b><span>Sans te priver.</span></div></li>
+      <li><time>16:00</time><div><b>Encas</b><span>Barre protéinée, ou un fruit et des amandes.</span></div></li>
+      <li><time>17:30</time><div><b>Sport ou activité</b><span>Séance, marche ou ce qui te fait bouger.</span></div></li>
+      <li><time>20:00</time><div><b>Dîner équilibré</b><span>Pour récupérer et préparer le lendemain.</span></div></li>
+      <li class="all"><time>Toute la journée</time><div><b>Aloé dans 1,5 L d'eau</b><span>3 L d'eau au total.</span></div></li>
+    </ol>
+    <p class="dn">Ma routine, pas une prescription. Je ne suis ni médecin ni nutritionniste : on l'adapte à toi pendant le bilan.</p>
+  </section>
+
   <section class="who" aria-label="Qui je suis">
     <div class="portrait"><img src="loic-portrait-v2.jpg" alt="Portrait de Loïc Thizy" width="640" height="640" loading="lazy"></div>
     <div class="who-body">
-      <div class="eyebrow" data-n="02">Qui je suis</div>
+      <div class="eyebrow" data-n="03">Qui je suis</div>
       <p>Je partage ce que j'applique, sans promesse de résultat : la régularité fait le reste.</p>
       <div class="facts">
         <div><b>4 jours par semaine minimum</b><span>, depuis tout jeune</span></div>
@@ -507,7 +524,7 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
   </section>
 
   <section class="rdv" id="rdv" aria-label="Prendre rendez-vous">
-    <div class="eyebrow" data-n="03">Bilan offert</div>
+    <div class="eyebrow" data-n="04">Bilan offert</div>
     <h2>Choisis ton créneau</h2>
     <p class="rdv-lead">45 minutes en face à face. Je te confirme sur WhatsApp, avec le lieu.</p>
     <div class="rdv-box">
@@ -884,6 +901,26 @@ a.pan:active{transform:scale(.97)!important}
 .gp-chips button,.gp-q button,.slots button,.cal-grid button{position:relative!important;overflow:hidden!important;isolation:isolate}
 @keyframes burst{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55),0 8px 22px -12px rgba(255,90,31,.75)}100%{box-shadow:0 0 0 14px rgba(255,90,31,0),0 8px 22px -12px rgba(255,90,31,.75)}}
 .tap.rdvbtn,.tap.cta,.tap#gpGo,.tap.bo-go{animation:tapPop .34s cubic-bezier(.2,.8,.2,1),burst .55s ease-out,ogShift 6s ease-in-out infinite!important}
+/* accroche, journée type, opportunité pro, reflet de profondeur */
+.hero{position:relative!important;isolation:isolate}
+.hero .glow{position:absolute;left:50%;top:44%;width:min(760px,100%);height:420px;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,110,50,.22),rgba(255,90,31,.08) 55%,transparent 100%);filter:blur(30px);animation:glowB 7s ease-in-out infinite}
+@keyframes glowB{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.hero .lead{max-width:44ch!important;font-size:16px!important;line-height:1.6!important}
+.hero .lead b{color:var(--tx)!important;font-weight:500!important}
+.hero .probar{display:flex!important;max-width:420px!important;margin:30px auto 0!important;text-align:left;border-radius:14px!important;background:rgba(21,21,21,.7)!important;border:1px solid var(--line)!important;color:var(--tx)!important;padding:14px 16px!important;backdrop-filter:blur(6px)}
+.hero .probar small{color:var(--mu)!important;font-size:9px!important;letter-spacing:.24em!important}
+.hero .probar b{font-weight:500!important;font-size:14px!important;white-space:normal!important}.hero .probar>span{min-width:0;flex:1}
+.hero .probar i{background:#222!important;color:var(--tx)!important;width:34px!important;height:34px!important;font-size:18px!important}
+.day .dl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:720px}
+.day .dl li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.day time{font:700 11px 'DM Sans',system-ui,sans-serif;letter-spacing:.2em;color:var(--mu)}
+.day .dl b{display:block;font-weight:500;font-size:16px;color:var(--tx)}
+.day .dl span{display:block;font-size:14px;color:var(--mu);margin-top:2px}
+.day .dl li.all time{color:var(--tx)}
+.day .dn{margin-top:18px;font-size:12px;color:var(--mu);max-width:60ch}
+@media(max-width:760px){.day .dl li{grid-template-columns:92px 1fr;gap:12px}.day .dl li.all{grid-template-columns:1fr;gap:4px}}
+</style>
+<style>
 </style>
 <script>/* onde au point d'appui */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled||b.classList.contains('off'))return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,i=document.createElement('i');i.className='rip';i.style.width=i.style.height=d+'px';i.style.left=(e.clientX-r.left)+'px';i.style.top=(e.clientY-r.top)+'px';b.appendChild(i);setTimeout(function(){i.remove()},650)},{passive:true})})();</script>
 <script>/* rebond au toucher (mobile et ordinateur) */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button,.cal-nav,.acal,.navr a,.offer,footer#contact a,.gp-x,.bo-x';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')},{passive:true});document.addEventListener('animationend',function(e){if(e.animationName==='tapPop')e.target.classList.remove('tap')})})();</script>
