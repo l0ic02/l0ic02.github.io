@@ -496,19 +496,18 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
     </div></div>
   </section>
 
-  <section class="day" aria-label="Ma journée type">
+  <section class="hours" aria-label="Ma journée type">
     <div class="eyebrow" data-n="02">Ma journée type</div>
     <h2>Un cadre simple, tenu chaque jour</h2>
-    <ol class="dl">
-      <li><time>07:00</time><div><b>Petit-déjeuner : shake + un fruit</b><span>2 cuillères, 250 ml de lait ou de boisson végétale.</span></div></li>
-      <li><time>10:00</time><div><b>Thé</b><span>Une pause chaude dans la matinée.</span></div></li>
-      <li><time>12:00</time><div><b>Un vrai repas, équilibré</b><span>Sans te priver.</span></div></li>
-      <li><time>16:00</time><div><b>Encas</b><span>Barre protéinée, ou un fruit et des amandes.</span></div></li>
-      <li><time>17:30</time><div><b>Sport ou activité</b><span>Séance, marche ou ce qui te fait bouger.</span></div></li>
-      <li><time>20:00</time><div><b>Dîner équilibré</b><span>Pour récupérer et préparer le lendemain.</span></div></li>
-      <li class="all"><time>Toute la journée</time><div><b>Aloé dans 1,5 L d'eau</b><span>3 L d'eau au total.</span></div></li>
-    </ol>
-    <p class="dn">Ma routine, pas une prescription. Je ne suis ni médecin ni nutritionniste : on l'adapte à toi pendant le bilan.</p>
+    <div class="tl" id="tl">
+      <div class="chips" id="chips" role="group" aria-label="Choisis une heure"></div>
+      <div class="panel" id="panel" aria-live="polite">
+        <div class="pt" id="pt">07:00</div>
+        <div class="pb"><div class="now" id="now" hidden>En ce moment</div><h3 id="ph"></h3><p id="pp"></p></div>
+      </div>
+      <div class="ctl"><button type="button" id="prev" aria-label="Heure précédente">&larr;</button><div class="bar"><i id="bar"></i></div><button type="button" id="next" aria-label="Heure suivante">&rarr;</button></div>
+    </div>
+    <p class="dn">Toute la journée : aloé dans 1,5 L d'eau, 3 L d'eau au total. Ma routine, pas une prescription. Je ne suis ni médecin ni nutritionniste : on l'adapte à toi pendant le bilan.</p>
   </section>
 
   <section class="who" aria-label="Qui je suis">
@@ -556,17 +555,6 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
   </footer>
 <div class="legacy" hidden aria-hidden="true"><div class="clock rise d2" id="clock" role="img" aria-label="Heure actuelle"><span class="cap" id="cap">Chaque jour. Même heure.</span></div><section class="statement" aria-label="Le principe">
     <p id="stmt">Un objectif ne tient pas avec l'envie, mais avec un cadre simple, <span class="hl">répété</span> chaque <span class="hl">jour</span>.</p>
-  </section><section class="hours" aria-label="Ma méthode">
-    <div class="eyebrow">Ma méthode</div>
-    <h2>Une journée <span class="or">type</span></h2>
-    <div class="tl" id="tl">
-      <div class="chips" id="chips" role="group" aria-label="Choisis une heure"></div>
-      <div class="panel" id="panel" aria-live="polite">
-        <div class="pt" id="pt">07:00</div>
-        <div class="pb"><div class="now" id="now" hidden>En ce moment</div><h3 id="ph"></h3><p id="pp"></p></div>
-      </div>
-      <div class="ctl"><button type="button" id="prev" aria-label="Heure précédente">&larr;</button><div class="bar"><i id="bar"></i></div><button type="button" id="next" aria-label="Heure suivante">&rarr;</button></div>
-    </div>
   </section></div>
 
 </div>
@@ -615,12 +603,12 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
 
   /* Journée type interactive */
   var SL=[
-   ['07:00',420,"Définis ton objectif","Ton objectif et ta volonté de l'atteindre sont le moteur. On part de ton rythme et de tes habitudes, sans plan copié-collé ni régime extrême."],
-   ['07:30',450,"Routine","Quelques habitudes à la fois, adaptées à ta vie. On en change une, on la tient, puis on passe à la suivante."],
-   ['08:00',480,"Travail, jusqu'à 17h environ","Ta journée suit son cours. Le cadre est simple, donc facile à garder entre deux tâches."],
-   ['12:00',720,"Midi : bonne nutrition","Un vrai repas, équilibré, sans te priver. La base pour avoir de l'énergie tout l'après-midi."],
+   ['07:00',420,"Shake + un fruit","Le petit-déjeuner : 2 cuillères, 250 ml de lait ou de boisson végétale, et un fruit. La journée démarre sur un cadre."],
+   ['10:00',600,"Thé","Une pause chaude dans la matinée. Et l'aloé dans ta bouteille d'eau, à boire sur toute la journée."],
+   ['12:00',720,"Un vrai repas, équilibré","Sans te priver. La base pour avoir de l'énergie tout l'après-midi."],
+   ['16:00',960,"Encas","Barre protéinée, ou un fruit et des amandes, pour tenir jusqu'au soir sans craquer."],
    ['17:30',1050,"Sport ou activité","Séance, marche ou toute activité qui te fait bouger. L'important est de le faire, régulièrement."],
-   ['20:00',1200,"Bonne nutrition, comme le midi","Un dîner équilibré pour récupérer après le sport et préparer le lendemain."]];
+   ['20:00',1200,"Dîner équilibré","Pour récupérer après le sport et préparer le lendemain. 3 L d'eau sur la journée, aloé compris."]];
   var chipsEl=document.getElementById('chips'),pt=document.getElementById('pt'),ph=document.getElementById('ph'),pp=document.getElementById('pp'),
       nowEl=document.getElementById('now'),bar=document.getElementById('bar'),panel=document.getElementById('panel');
   var d0=new Date(),m0=d0.getHours()*60+d0.getMinutes(),curI=-1;
@@ -920,6 +908,33 @@ a.pan:active{transform:scale(.97)!important}
 .day .dn{margin-top:18px;font-size:12px;color:var(--mu);max-width:60ch}
 @media(max-width:760px){.day .dl li{grid-template-columns:92px 1fr;gap:12px}.day .dl li.all{grid-template-columns:1fr;gap:4px}}
 </style>
+<style>
+/* journée type interactive : style épuré + animations */
+.hours .tl{max-width:760px!important;gap:16px!important}
+.hours .panel{border-radius:14px!important;background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:none!important;position:relative;overflow:hidden;isolation:isolate;min-height:190px!important}
+.hours .panel::before{content:"";position:absolute;left:-10%;top:-60%;width:60%;height:220%;z-index:-1;background:radial-gradient(closest-side,rgba(255,90,31,.16),transparent);filter:blur(20px);animation:pGlow 6s ease-in-out infinite}
+@keyframes pGlow{0%,100%{transform:translateX(0)}50%{transform:translateX(30%)}}
+.hours .chips .chip{border-radius:12px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--mu)!important;font:700 12px 'DM Sans',system-ui,sans-serif!important;letter-spacing:.08em!important;box-shadow:none!important;transition:background .25s,color .25s,border-color .25s,transform .18s!important}
+.hours .chips .chip[aria-pressed="true"]{background:var(--tx)!important;color:#0E0E0E!important;border-color:var(--tx)!important}
+.hours .chips .chip.cur{position:relative}
+.hours .chips .chip.cur::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--or);animation:nowP 1.6s ease-in-out infinite}
+@keyframes nowP{0%,100%{box-shadow:0 0 0 0 rgba(255,90,31,.6)}70%{box-shadow:0 0 0 6px rgba(255,90,31,0)}}
+.hours .now{background:var(--og,#FF5A1F)!important;color:#0E0E0E!important;border-radius:999px!important}
+.hours .pb h3{font-family:'Big Shoulders Display',sans-serif!important;font-weight:900!important;text-transform:uppercase;font-size:clamp(24px,3.4vw,34px)!important;line-height:1!important;margin:6px 0 8px!important}
+.hours .pb p{text-align:left!important;hyphens:none!important;font-size:15px!important}
+.hours .panel.swap .pt{animation:ptIn .55s cubic-bezier(.2,.8,.2,1)}
+.hours .panel.swap .pb>*{animation:pbIn .5s cubic-bezier(.2,.8,.2,1) both}
+.hours .panel.swap .pb>*:nth-child(2){animation-delay:.06s}.hours .panel.swap .pb>*:nth-child(3){animation-delay:.12s}
+@keyframes ptIn{0%{opacity:0;transform:translateY(10px) scale(.94);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes pbIn{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+.hours .ctl button{border-radius:12px!important;background:transparent!important;border:1px solid var(--line)!important;transition:transform .18s,border-color .2s!important}
+.hours .ctl button:hover{border-color:var(--tx)!important}
+.hours .bar{height:3px!important;background:var(--line)!important}
+.hours .bar i{background:var(--og,#FF5A1F)!important;box-shadow:0 0 12px rgba(255,90,31,.7)!important;transition:width .5s cubic-bezier(.2,.8,.2,1)!important;position:relative}
+.hours .bar i.run{animation:barRun var(--dur,5s) linear}
+.hours .dn{margin-top:18px;font-size:12px;color:var(--mu);max-width:62ch}
+</style>
+<script>/* journée type : défilement automatique tant qu'on n'y touche pas */(function(){var tl=document.getElementById('tl'),nx=document.getElementById('next');if(!tl||!nx)return;var user=false,vis=false,t=null;function stop(){user=true;clearInterval(t)}['pointerdown','keydown','touchstart'].forEach(function(ev){tl.addEventListener(ev,stop,{passive:true})});function tick(){if(!user&&vis&&!document.hidden)nx.click()}if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.5}).observe(tl)}else vis=true;t=setInterval(tick,4500)})();</script>
 <style>
 </style>
 <script>/* onde au point d'appui */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled||b.classList.contains('off'))return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,i=document.createElement('i');i.className='rip';i.style.width=i.style.height=d+'px';i.style.left=(e.clientX-r.left)+'px';i.style.top=(e.clientY-r.top)+'px';b.appendChild(i);setTimeout(function(){i.remove()},650)},{passive:true})})();</script>
