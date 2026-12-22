@@ -485,7 +485,7 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
       </div>
       <div class="ctl"><button type="button" id="prev" aria-label="Heure précédente">&larr;</button><div class="bar"><i id="bar"></i></div><button type="button" id="next" aria-label="Heure suivante">&rarr;</button></div>
     </div>
-    <p class="dn">Toute la journée : aloé dans 1,5 L d'eau, 3 L d'eau au total.</p>
+    
   </section>
   <div class="cta-wrap"><a class="cta" href="https://wa.me/33622997002">Choisis ton objectif, on démarre
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -609,12 +609,12 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
 
   /* Journée type interactive */
   var SL=[
-   ['07:00',420,"Petit-déjeuner","Un vrai petit-déjeuner, complet, avec un fruit. La journée démarre sur un cadre."],
-   ['10:00',600,"Thé","Une pause chaude dans la matinée. Et l'aloé dans ta bouteille d'eau, à boire sur toute la journée."],
-   ['12:00',720,"Un vrai repas, équilibré","Sans te priver. La base pour avoir de l'énergie tout l'après-midi."],
-   ['16:00',960,"Encas","Barre protéinée, ou un fruit et des amandes, pour tenir jusqu'au soir sans craquer."],
+   ['07:00',420,"Définis ton objectif","Ton objectif et ta volonté de l'atteindre sont le moteur. On part de ton rythme et de tes habitudes, sans plan copié-collé ni régime extrême."],
+   ['07:30',450,"Routine","Quelques habitudes à la fois, adaptées à ta vie. On en change une, on la tient, puis on passe à la suivante."],
+   ['08:00',480,"Travail, jusqu'à 17h environ","Ta journée suit son cours. Le cadre est simple, donc facile à garder entre deux tâches."],
+   ['12:00',720,"Midi : bonne nutrition","Un vrai repas, équilibré, sans te priver. La base pour avoir de l'énergie tout l'après-midi."],
    ['17:30',1050,"Sport ou activité","Séance, marche ou toute activité qui te fait bouger. L'important est de le faire, régulièrement."],
-   ['20:00',1200,"Dîner équilibré","Pour récupérer après le sport et préparer le lendemain. 3 L d'eau sur la journée, aloé compris."]];
+   ['20:00',1200,"Bonne nutrition, comme le midi","Un dîner équilibré pour récupérer après le sport et préparer le lendemain."]];
   var chipsEl=document.getElementById('chips'),pt=document.getElementById('pt'),ph=document.getElementById('ph'),pp=document.getElementById('pp'),
       nowEl=document.getElementById('now'),bar=document.getElementById('bar'),panel=document.getElementById('panel');
   var d0=new Date(),m0=d0.getHours()*60+d0.getMinutes(),curI=-1;
@@ -693,8 +693,9 @@ window.AGENDA_API=window.AGENDA_API||'https://loicthizy.vercel.app';
  function p2(n){return(n<10?'0':'')+n}
  var API=window.AGENDA_API||'';if(!window.__busyReq){window.__busyReq=(API?fetch(API+'/api/busy',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('busy.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})}):fetch('busy.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})).then(function(j){window.__BUSY=j.map(function(x){return[Date.parse(x[0]),Date.parse(x[1])]})}).catch(function(){})}window.__busyReq.then(function(){renderCal();renderSlots()});
 function isBusy(d,s){var a=+parisUTC(d.getFullYear(),d.getMonth(),d.getDate(),+s.slice(0,2),+s.slice(3)),b=a+DUR*60000;return (window.__BUSY||[]).some(function(x){return a<x[1]&&b>x[0]})}
+var EXTRA={'2026-12-28':['18:00','19:00'],'2026-12-29':['18:00','19:00'],'2026-12-30':['18:00','19:00']};/* jours ouverts en plus */
 var OFF=['2026-11-21','2026-12-24','2026-12-25','2026-12-26','2026-12-31','2027-01-01','2027-01-02'];
-function avail(d,all){if(d<t0||OFF.indexOf(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2))>=0)return[];var l=(SLOTS[d.getDay()]||[]).slice().filter(function(s){return all||!isBusy(d,s)});if(+d===+t0){var m=now.getHours()*60+now.getMinutes()+60;l=l.filter(function(s){return +s.slice(0,2)*60+ +s.slice(3)>m})}return l}
+function avail(d,all){if(d<t0||OFF.indexOf(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2))>=0)return[];var dk=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);var l=(EXTRA[dk]||SLOTS[d.getDay()]||[]).slice().filter(function(s){return all||!isBusy(d,s)});if(+d===+t0){var m=now.getHours()*60+now.getMinutes()+60;l=l.filter(function(s){return +s.slice(0,2)*60+ +s.slice(3)>m})}return l}
  function renderCal(){mEl.textContent=MO[view.getMonth()]+' '+view.getFullYear();
   $('calPrev').disabled=view<=new Date(now.getFullYear(),now.getMonth(),1);$('calNext').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>=maxM;
   var first=(view.getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),h='';
@@ -1000,7 +1001,33 @@ footer#contact{margin-top:9vh!important}
 </style>
 <style>
 .cta-wrap{margin:34px 0 0!important;display:flex}.cta-wrap .cta{width:100%;justify-content:center;gap:12px}
+/* parcours justifié comme avant */
+.who-body p{text-align:justify!important;hyphens:auto!important;-webkit-hyphens:auto!important}
+/* accueil : titre plus haut, bloc « J'accompagne… » et Opportunité pro plus bas */
+.hero{padding:10vh 0 8vh!important}
+.hero .lead{margin:9vh auto 30px!important}
+.hero .probar{margin-top:5vh!important}
+@media(min-width:900px){.hero{padding:13vh 0 10vh!important}.hero .lead{margin-top:7vh!important}}
+/* galerie : on peut la faire glisser soi-même */
+.gal .track{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.gal .track.drag{cursor:grabbing}
+.gal .track.drag .tr-in{animation-play-state:paused!important}
+</style>
+<style>
 </style>
 <script>/* onde au point d'appui */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled||b.classList.contains('off'))return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,i=document.createElement('i');i.className='rip';i.style.width=i.style.height=d+'px';i.style.left=(e.clientX-r.left)+'px';i.style.top=(e.clientY-r.top)+'px';b.appendChild(i);setTimeout(function(){i.remove()},650)},{passive:true})})();</script>
 <script>/* rebond au toucher (mobile et ordinateur) */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button,.cal-nav,.acal,.navr a,.offer,footer#contact a,.gp-x,.bo-x';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')},{passive:true});document.addEventListener('animationend',function(e){if(e.animationName==='tapPop')e.target.classList.remove('tap')})})();</script>
+<script>/* galerie : glisser au doigt ou à la souris, puis le défilement automatique reprend là où on l'a laissée */(function(){var tr=document.querySelector('.gal .track'),inn=document.getElementById('trin');if(!tr||!inn)return;
+var DUR=120,dn=null,moved=false;
+function half(){return inn.scrollWidth/2}
+function curX(){return new DOMMatrix(getComputedStyle(inn).transform).m41}
+function setFrom(x){var h=half();if(h<10)return;x=((x%h)-h)%h;var f=-x/h;inn.style.setProperty('animation','none','important');void inn.offsetWidth;inn.style.removeProperty('animation');inn.style.setProperty('animation-delay',(-f*DUR)+'s','important')}
+tr.addEventListener('pointerdown',function(e){if(e.button>0)return;dn={x:e.clientX,y:e.clientY,s:curX(),id:e.pointerId};moved=false},{passive:true});
+tr.addEventListener('pointermove',function(e){if(!dn||e.pointerId!==dn.id)return;var dx=e.clientX-dn.x,dy=e.clientY-dn.y;
+ if(!moved){if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(dy))return;moved=true;tr.classList.add('drag');try{tr.setPointerCapture(dn.id)}catch(_){}}
+ var h=half(),x=dn.s+dx;if(x>0)x-=h;if(x<-h)x+=h;inn.style.setProperty('transform','translateX('+x+'px)','important');inn.style.setProperty('animation','none','important')});
+function up(){if(!dn)return;if(moved){var x=curX();inn.style.removeProperty('transform');inn.style.removeProperty('animation');setFrom(x);tr.classList.remove('drag');setTimeout(function(){moved=false},60)}dn=null}
+tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
+tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+tr.addEventListener('dragstart',function(e){e.preventDefault()});})();</script>
 </body></html>
