@@ -456,7 +456,7 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
 
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow" data-n="00"><i class="sq" aria-hidden="true"></i>Coach bien-être</div>
+    <div class="eyebrow">Coach bien-être</div>
     <h1 id="h1"><span class="fit">La discipline bat la motivation</span></h1>
     <p class="lead">Un cadre simple, tenu chaque jour. On commence par ton bilan.</p>
     <div class="offer-row" id="offerRow"><a class="rdvbtn" href="#rdv">Réserver mon bilan offert</a></div>
@@ -877,6 +877,14 @@ a.pan:active{transform:scale(.97)!important}
 .cta.off{animation:none!important;box-shadow:none!important}.cta.off::after{display:none!important}
 .gp-chips button,.gp-q button,.slots button,.cal-grid button,.acal,.rdv-sum,.cal,.rdv-side,a.pan,.who .portrait,.who .portrait img,.gp-box,.bo-card{border-radius:12px!important}
 .tap.rdvbtn,.tap.cta,.tap#gpGo,.tap.bo-go{animation:tapPop .34s cubic-bezier(.2,.8,.2,1),ogShift 6s ease-in-out infinite!important}
+/* appui : onde lumineuse depuis le doigt + halo qui éclate */
+.rip{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 45%,transparent 70%);animation:rip .6s ease-out forwards;z-index:-1}
+.gp-chips .rip,.gp-q .rip,.slots .rip,.cal-grid .rip{background:radial-gradient(circle,rgba(255,140,90,.45) 0%,rgba(255,90,31,.15) 45%,transparent 70%)}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.gp-chips button,.gp-q button,.slots button,.cal-grid button{position:relative!important;overflow:hidden!important;isolation:isolate}
+@keyframes burst{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55),0 8px 22px -12px rgba(255,90,31,.75)}100%{box-shadow:0 0 0 14px rgba(255,90,31,0),0 8px 22px -12px rgba(255,90,31,.75)}}
+.tap.rdvbtn,.tap.cta,.tap#gpGo,.tap.bo-go{animation:tapPop .34s cubic-bezier(.2,.8,.2,1),burst .55s ease-out,ogShift 6s ease-in-out infinite!important}
 </style>
+<script>/* onde au point d'appui */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled||b.classList.contains('off'))return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,i=document.createElement('i');i.className='rip';i.style.width=i.style.height=d+'px';i.style.left=(e.clientX-r.left)+'px';i.style.top=(e.clientY-r.top)+'px';b.appendChild(i);setTimeout(function(){i.remove()},650)},{passive:true})})();</script>
 <script>/* rebond au toucher (mobile et ordinateur) */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button,.cal-nav,.acal,.navr a,.offer,footer#contact a,.gp-x,.bo-x';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')},{passive:true});document.addEventListener('animationend',function(e){if(e.animationName==='tapPop')e.target.classList.remove('tap')})})();</script>
 </body></html>
