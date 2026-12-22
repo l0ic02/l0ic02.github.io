@@ -858,5 +858,16 @@ footer#contact a{color:var(--tx);text-decoration:none}
 .rdv-sum b{color:var(--tx)!important}
 .rdv-go{letter-spacing:.08em!important;white-space:nowrap!important}
 .prog{display:none!important}
+/* animations au toucher : le bouton s'enfonce puis rebondit légèrement */
+.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button,.cal-nav,.acal,.navr a,.offer,footer#contact a,a.pan,.gp-x,.bo-x{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,box-shadow .18s!important;-webkit-tap-highlight-color:transparent}
+.rdvbtn:hover,.cta:hover,#gpGo:hover,.bo-go:hover{transform:translateY(-2px)!important;filter:brightness(1.06);box-shadow:0 10px 26px -12px rgba(255,90,31,.7)!important}
+.rdvbtn:active,.cta:active,#gpGo:active,.bo-go:active,.gp-chips button:active,.gp-q button:active,.slots button:active,.cal-grid button:active,.cal-nav:active,.acal:active,.navr a:active,.gp-x:active,.bo-x:active{transform:scale(.95)!important}
+a.pan:active{transform:scale(.97)!important}
+.cta svg,.rdvbtn svg{transition:transform .2s}
+.cta:hover svg{transform:translateX(4px)}
+@keyframes tapPop{0%{transform:scale(.94)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+.tap{animation:tapPop .34s cubic-bezier(.2,.8,.2,1)!important}
+.gp-q .ql{color:var(--mu)!important}
 </style>
+<script>/* rebond au toucher (mobile et ordinateur) */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button,.cal-nav,.acal,.navr a,.offer,footer#contact a,.gp-x,.bo-x';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')},{passive:true});document.addEventListener('animationend',function(e){if(e.animationName==='tapPop')e.target.classList.remove('tap')})})();</script>
 </body></html>
