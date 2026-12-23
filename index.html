@@ -458,8 +458,9 @@ a.pan:hover img.ph,a.pan:focus-visible img.ph{transform:scale(1.08)}
 <div class="wrap">
   <header class="hero">
     <div class="glow" aria-hidden="true"></div>
-    <div class="eyebrow">Coach bien-être</div>
-    <h1 id="h1"><span class="fit">La <span class="or">discipline</span> bat la motivation</span></h1>
+    <h1 id="h1"><span class="fit">Coach bien‑être</span></h1>
+    <div class="scrollhint" aria-hidden="true"><span>Scrolle</span><i>↓</i></div>
+    <p class="sub">La <span class="or">discipline</span> bat la motivation</p>
     <p class="lead">J'accompagne celles et ceux qui veulent se remettre en forme, perdre du poids ou progresser, avec un principe simple : <b>un petit geste, tenu chaque jour</b>.</p>
     <div class="offer-row" id="offerRow"><a class="rdvbtn" href="#rdv">Réserver mon bilan offert</a></div>
     <small class="reas">45 min · offert, sans engagement · <button type="button" class="offer" id="bilanBtn" aria-haspopup="dialog">Ce que contient le bilan</button></small>
@@ -1014,6 +1015,18 @@ footer#contact{margin-top:9vh!important}
 .gal .track.drag .tr-in{animation-play-state:paused!important}
 </style>
 <style>
+.hero .sub{font:900 clamp(24px,6.6vw,44px)/1 'Big Shoulders Display',sans-serif!important;text-transform:uppercase;color:var(--tx);margin:14px 0 0!important;text-align:center}
+.hero h1{font-size:clamp(40px,12.6vw,124px)!important;white-space:nowrap!important}
+/* accueil : le titre seul sur le premier écran, la suite apparaît en scrollant */
+.hero{padding-top:0!important}
+.hero h1{min-height:calc(100svh - 150px);display:flex!important;align-items:center;justify-content:center;margin:0 auto!important}
+.hero .scrollhint{position:relative;margin:-22svh auto 30svh;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 11px 'DM Sans',system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}
+.hero .scrollhint i{font-style:normal;font-size:18px;color:var(--or);animation:hintB 1.6s ease-in-out infinite}
+@keyframes hintB{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero .glow{top:30%!important}
+/* apparition animée au défilement */
+html.rv-on .rv{opacity:0;transform:translateY(34px);filter:blur(4px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),filter .8s;transition-delay:var(--rd,0s)}
+html.rv-on .rv.in{opacity:1;transform:none;filter:none}
 </style>
 <script>/* onde au point d'appui */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled||b.classList.contains('off'))return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,i=document.createElement('i');i.className='rip';i.style.width=i.style.height=d+'px';i.style.left=(e.clientX-r.left)+'px';i.style.top=(e.clientY-r.top)+'px';b.appendChild(i);setTimeout(function(){i.remove()},650)},{passive:true})})();</script>
 <script>/* rebond au toucher (mobile et ordinateur) */(function(){var S='.rdvbtn,.cta,#gpGo,.bo-go,.gp-chips button,.gp-q button,.slots button,.cal-grid button,.cal-nav,.acal,.navr a,.offer,footer#contact a,.gp-x,.bo-x';document.addEventListener('pointerdown',function(e){var b=e.target.closest(S);if(!b||b.disabled)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')},{passive:true});document.addEventListener('animationend',function(e){if(e.animationName==='tapPop')e.target.classList.remove('tap')})})();</script>
@@ -1030,4 +1043,13 @@ function up(){if(!dn)return;if(moved){var x=curX();inn.style.removeProperty('tra
 tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
 tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 tr.addEventListener('dragstart',function(e){e.preventDefault()});})();</script>
+<script>/* apparition animée au défilement */(function(){if(!('IntersectionObserver' in window))return;
+var sel=['.hero .sub','.hero .lead','.hero .offer-row','.hero .reas','.hero .probar','section > .eyebrow','section > h2','.hours .tl','.cta-wrap','.gal .track','.who-top','.who-body p','.who .facts > div','.rdv-lead','.rdv-box','footer#contact'];
+var els=[];sel.forEach(function(q){[].forEach.call(document.querySelectorAll(q),function(e){if(els.indexOf(e)<0)els.push(e)})});
+document.documentElement.classList.add('rv-on');
+els.forEach(function(e){e.classList.add('rv');var sib=[].filter.call(e.parentNode.children,function(x){return els.indexOf(x)>-1});var i=sib.indexOf(e);e.style.setProperty('--rd',Math.min(i,5)*0.09+'s')});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e)});
+/* filet de sécurité : tout s'affiche si le défilement saute directement à une ancre */
+addEventListener('hashchange',function(){setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},400)});})();</script>
 </body></html>
