@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 @font-face{font-family:'Anton';src:url(fonts/anton-400.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap;size-adjust:94%;ascent-override:112%;descent-override:26%;line-gap-override:0%}
-:root{--bg:#EEE6D8;--paper:#F7F2E9;--ink:#17130F;--mu:#6B6257;--line:#D6C9B4;--or:#FF3B14;--ort:#17130F;--or2:#FF3B14;--display:'Anton','Impact','Arial Narrow',sans-serif;--body:'DM Sans',system-ui,sans-serif;color-scheme:light}
+:root{--bg:#EEE6D8;--paper:#F7F2E9;--ink:#17130F;--mu:#6B6257;--line:#D6C9B4;--or:#FF3B14;--ort:#17130F;--og:linear-gradient(135deg,#FF6A45 0%,#FF3B14 55%,#E02B08 100%);--or2:#FF3B14;--display:'Anton','Impact','Arial Narrow',sans-serif;--body:'DM Sans',system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -33,6 +33,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:1.1;margin:0;letter-spacing:.005em}
 p{margin:0}
 .or{color:var(--or)}
+h1 .or,h2 .or,h3 .or{background:var(--og);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .eyebrow{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ort);margin-bottom:14px}
 /* barre du haut */
 .top{position:sticky;top:0;z-index:50;padding:max(10px,env(safe-area-inset-top,0px)) 0 10px;background:rgba(238,230,216,.94);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -56,7 +57,7 @@ p{margin:0}
 .btn svg{width:20px;height:20px}
 .btn.dark{background:var(--ink);color:var(--paper)}
 .btn.ghost{background:transparent;color:var(--ink)}
-.btn.or{background:var(--or);border-color:var(--or);color:#0E0E0E}
+.btn.or{background:var(--og) border-box;border-color:transparent;color:#0E0E0E}
 @media(max-width:600px){.ctas .btn{flex:1 1 100%}}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .fact{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
@@ -212,7 +213,7 @@ p,.ticks li,.faq details p,.gp-msg{text-align:justify;-webkit-hyphens:auto;hyphe
 .hero h1 .ln:nth-child(1){animation-delay:.12s}.hero h1 .ln:nth-child(2){animation-delay:.26s}.hero h1 .ln:nth-child(3){animation-delay:.4s}
 .hero h1 .ln.or{position:relative;width:max-content;max-width:100%}
 .hero h1 .ln.or::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.12em;background:var(--or);border-radius:99px;transform-origin:0 50%;transform:scaleX(0);animation:pLine .7s 1.05s cubic-bezier(.2,.8,.2,1) forwards}
-.hero h1 .ln.or::after{display:none}.hero h1 .ln.or{width:auto;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.05em;text-decoration-skip-ink:none;-webkit-text-decoration-color:transparent;text-decoration-color:transparent;transition:text-decoration-color .6s}.hero h1 .ln.or{animation:pUp .8s .4s cubic-bezier(.2,.8,.2,1) both,pUl .6s 1.05s forwards}@keyframes pUl{to{-webkit-text-decoration-color:var(--or);text-decoration-color:var(--or)}}
+.hero h1 .ln.or::after{display:none}.hero h1 .ln.or{width:max-content;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.05em;text-decoration-skip-ink:none;-webkit-text-decoration-color:transparent;text-decoration-color:transparent;transition:text-decoration-color .6s}.hero h1 .ln.or{animation:pUp .8s .4s cubic-bezier(.2,.8,.2,1) both,pUl .6s 1.05s forwards}@keyframes pUl{to{-webkit-text-decoration-color:var(--or);text-decoration-color:var(--or)}}
 .hero .lead{animation:pUp .8s .6s cubic-bezier(.2,.8,.2,1) both}
 .hero .ctas{animation:pUp .8s .75s cubic-bezier(.2,.8,.2,1) both}
 .hero .btn.dark{position:relative;overflow:hidden;animation:pPulse 2.4s 1.6s ease-in-out infinite}
